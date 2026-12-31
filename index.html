@@ -175,5 +175,15 @@ ksiazka.addEventListener('touchend', e => {
 waski.addEventListener('change', buduj);
 buduj();
 </script>
+  <audio id="muzyka" src="muzyka.mp3" loop preload="none"></audio>
+<button id="graj" style="position:fixed; right:12px; bottom:12px; color:#f3eee3">♪ Music: off</button>
+<script>
+  const muzyka = document.getElementById('muzyka');
+  const graj = document.getElementById('graj');
+  muzyka.volume = 0.4;
+  graj.onclick = () => muzyka.paused ? muzyka.play() : muzyka.pause();
+  muzyka.onplay = () => graj.textContent = '♪ Music: on';
+  muzyka.onpause = () => graj.textContent = '♪ Music: off';
+</script>
 </body>
 </html>
