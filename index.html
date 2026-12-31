@@ -85,8 +85,11 @@
     <p>Title of the work, artist name, year.</p>
   </section>
   <section class="page">
-    <p>The text continues. Arrange the pages however you like, with no separate articles.</p>
-    <div class="foto"></div>
+    <span class="kat">Art · Poetry</span>
+    <h2>Life Doesn't Frighten Me</h2>
+    <p>Maya Angelou</p>
+    <p>A defiant, playful poem about facing fears, told in a child's voice.</p>
+    <p><a href="https://allpoetry.com/poem/14326536-Life-Doesn-t-Frighten-Me-by-Maya-Angelou" target="_blank" rel="noopener" style="color:#8a5f23">Read the poem →</a></p>
   </section>
   <section class="page cytat">
     <p>All Flowers In Time Bend Towards The Sun</p>
@@ -130,7 +133,7 @@ function buduj() {
       if (strony[i + j]) f.appendChild(strony[i + j].cloneNode(true));
       k.appendChild(f);
     }
-    k.onclick = () => idz(k.classList.contains('obrocona') ? -1 : 1);
+    k.onclick = e => e.target.closest('a') || idz(k.classList.contains('obrocona') ? -1 : 1);
     ksiazka.appendChild(k); kartki.push(k);
   }
   pokazStrone(biezaca);
@@ -174,6 +177,7 @@ ksiazka.addEventListener('touchend', e => {
 });
 waski.addEventListener('change', buduj);
 buduj();
+</script>
   <audio id="muzyka" src="muzyka.mp3" loop preload="none"></audio>
 <button id="graj" style="position:fixed; right:12px; bottom:12px; color:#f3eee3">♪ Music: off</button>
 <script>
